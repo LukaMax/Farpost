@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Генератор ключевых фраз{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="card">
+            <h1>🛠 Генератор ключевых фраз</h1>
+            <p class="hint">Введите группы слов по одной на строку. Элементы в строке разделяйте запятыми.</p>
+            <turbo-frame id="keyword_generator">
+                <form method="POST" action="{{ path('app_main') }}">
+                    <div class="form-group">
+                        <label for="source_text">Исходные данные:</label>
+                        <textarea id="source_text" name="source_text" rows="8" placeholder="Honda, Honda CRF&#10;Владивосток, Приморский край&#10;продажа, цена">{{ source_text|default('') }}</textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Сгенерировать и очистить</button>
+                </form>
+
+                {% if keywords is not null %}
+                    {% if keywords|length > 0 %}
+                        <div class="result-area">
+                            <h3>Результат ({{ keywords|length }} фраз):</h3>
+                            <ul class="keyword-list">
+                                {% for phrase in keywords %}
+                                    <li class="keyword-item">{{ phrase }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% elseif keywords is defined %}
+                        <div class="result-area" style="border-left-color: #dc3545;">
+                            <p>Фразы не сгенерированы. Проверьте входные данные.</p>
+                        </div>
+                    {% endif %}
+                {% endif %}
+            </turbo-frame>
+        </div>
+    </div>
+{% endblock %}
